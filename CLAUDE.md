@@ -148,6 +148,7 @@ Match the surrounding code:
 
 ## Working conventions
 
+- **Start every task by checking what in it can run in parallel**, then send sub-agents to work on those parts at the same time. Parts are parallel when none needs another's result and no two edit the same file. Give each agent its own files, and its own worktree when agents build or edit at the same time. Reviews run in parallel too. A quick task, or one that is a single chain of steps, stays in one session.
 - `sdd/` holds one report per subagent task:
   - `task-N-report.md` (reskin), `task-N-settings-report.md`, `task-N-monitors-report.md`
   - topic reports: `*-research.md`, `*-debug-report.md`, `*-fix-report.md`
